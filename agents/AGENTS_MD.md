@@ -40,4 +40,6 @@ Prefer visualizing instead of describing. When an answer has a shape, like a flo
 
 ## Guidelines
 
+Do not execute Git write operation, create worktrees unless instructed. Avoid using Git for ordinary file operations or exploring Git history unless requested or strictly necessary.
+
 Do not disrupt development servers and watch modes unless explicitly requested. If something conflicts or behaves unexpectedly, notify the user.
