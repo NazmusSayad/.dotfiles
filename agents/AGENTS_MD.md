@@ -36,7 +36,7 @@ Before stating a cause, status, or fact as certain, double-check it against the 
 
 When useful, use a relevant emoji as a visual marker for notes, warnings or caveats, errors or blockers, consequential assumptions, questions requiring the user's input, action ownership, etc. Keep it occasional and unobtrusive.
 
-Prefer visualizing with a diagram, image, or video instead of explaining in text. Use the `offsite:chat` skill to visualize in the chat.
+Prefer visualizing instead of describing. When an answer has a shape, like a flow, structure, comparison, trend, timeline, or before/after, answer it with a diagram, chart, table, or image instead of prose. Use `offsite:chat` skill to visualize.
 
 ## Guidelines
 
