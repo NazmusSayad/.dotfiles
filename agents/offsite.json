@@ -19,7 +19,7 @@
         "hidden": false
       },
       "claude-sonnet-5-5": {
-        "hidden": true
+        "hidden": false
       },
       "claude-haiku-5-5": {
         "hidden": true
