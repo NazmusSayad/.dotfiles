@@ -11,8 +11,10 @@ import (
 	"flag"
 	"fmt"
 	"io"
+	"io/fs"
 	"net"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"regexp"
 	"runtime"
@@ -134,6 +136,9 @@ func localPath(path string) string {
 }
 
 func openDB(path string) (*sql.DB, error) {
+	if err := mountDrive(path); err != nil {
+		return nil, err
+	}
 	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		return nil, err
 	}
@@ -147,6 +152,24 @@ func openDB(path string) (*sql.DB, error) {
 		return nil, fmt.Errorf("failed to prepare %s: %w", path, err)
 	}
 	return db, nil
+}
+
+func mountDrive(path string) error {
+	parts := strings.Split(path, "/")
+	if runtime.GOOS != "linux" || len(parts) < 6 || parts[1] != "run" || parts[2] != "media" {
+		return nil
+	}
+	mountPoint := strings.Join(parts[:5], "/")
+	if _, err := os.Stat(mountPoint); err == nil {
+		return nil
+	} else if !errors.Is(err, fs.ErrNotExist) {
+		return err
+	}
+	output, err := exec.Command("udisksctl", "mount", "--no-user-interaction", "--block-device", "/dev/disk/by-label/"+parts[4]).CombinedOutput()
+	if err != nil {
+		return fmt.Errorf("failed to mount %s: %v: %s", mountPoint, err, strings.TrimSpace(string(output)))
+	}
+	return nil
 }
 
 func serve(db *sql.DB, dbPath string, dbErr error, r io.Reader, w io.Writer, token string) {
