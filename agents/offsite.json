@@ -20,7 +20,8 @@
         "name": "Imam",
         "color": null,
         "configDir": {
-          "macos": "/Users/sayad/.claude-i"
+          "macos": "/Users/sayad/.claude-i",
+          "linux": "/home/sayad/.claude-i"
         },
         "enabled": true
       }
