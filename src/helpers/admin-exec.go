@@ -40,7 +40,8 @@ func EnsureAdminExecution() {
 	}
 
 	if utils.IsCommandInPath("sudo") {
-		cmd := exec.Command("sudo", exe)
+		cmd := exec.Command("sudo", append([]string{exe}, os.Args[1:]...)...)
+		cmd.Stdin = os.Stdin
 		cmd.Stdout = os.Stdout
 		cmd.Stderr = os.Stderr
 
@@ -54,7 +55,8 @@ func EnsureAdminExecution() {
 	}
 
 	if utils.IsCommandInPath("gsudo") {
-		cmd := exec.Command("gsudo", exe)
+		cmd := exec.Command("gsudo", append([]string{exe}, os.Args[1:]...)...)
+		cmd.Stdin = os.Stdin
 		cmd.Stdout = os.Stdout
 		cmd.Stderr = os.Stderr
 
@@ -69,7 +71,15 @@ func EnsureAdminExecution() {
 
 	fmt.Println("Relaunching with elevated privileges...")
 
-	cmd := exec.Command("powershell", "-NoProfile", "-NonInteractive", "-Command", "Start-Process -FilePath '"+exe+"' -Verb RunAs")
+	startProcess := "Start-Process -FilePath " + powershellQuote(exe) + " -Verb RunAs"
+	if len(os.Args) > 1 {
+		quotedArgs := []string{}
+		for _, arg := range os.Args[1:] {
+			quotedArgs = append(quotedArgs, powershellQuote(arg))
+		}
+		startProcess += " -ArgumentList " + strings.Join(quotedArgs, ",")
+	}
+	cmd := exec.Command("powershell", "-NoProfile", "-NonInteractive", "-Command", startProcess)
 	err := cmd.Run()
 	if err != nil {
 		fmt.Println("Failed to relaunch with elevated privileges.")
@@ -77,4 +87,12 @@ func EnsureAdminExecution() {
 	}
 
 	os.Exit(0)
+}
+
+func powershellQuote(value string) string {
+	return "'" + strings.ReplaceAll(value, "'", "''") + "'"
+}
+
+func AuthenticateSudo() {
+	panic("AuthenticateSudo is not supported on Windows, use EnsureAdminExecution")
 }

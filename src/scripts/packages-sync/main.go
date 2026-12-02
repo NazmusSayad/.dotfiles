@@ -17,6 +17,12 @@ import (
 var packageManagers = []string{"brew", "scoop", "pacman", "apt", "snap", "deb", "script", "mise"}
 
 func main() {
+	if runtime.GOOS == "windows" {
+		helpers.EnsureAdminExecution()
+	} else {
+		helpers.AuthenticateSudo()
+	}
+
 	requested := os.Args[1:]
 	for _, manager := range requested {
 		if !slices.Contains(packageManagers, manager) {
@@ -42,6 +48,10 @@ func main() {
 		selected = append(selected, manager)
 	}
 
+	if runtime.GOOS == "windows" {
+		wslSync(requested)
+	}
+
 	if slices.Contains(selected, "brew") {
 		homebrewSync()
 	}
@@ -56,10 +66,6 @@ func main() {
 	}
 	if slices.Contains(selected, "mise") {
 		miseSync()
-	}
-
-	if runtime.GOOS == "windows" {
-		wslSync(requested)
 	}
 }
 
