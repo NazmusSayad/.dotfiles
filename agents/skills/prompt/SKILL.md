@@ -45,6 +45,14 @@ Every instruction needs a basis in the intended outcome, actual environment, dom
 
 Name a failure mode when it is plausible, consequential, and not already prevented by clearer guidance. Add personas, procedures, tool rules, schemas, examples, or review steps only when they materially improve the intended behavior.
 
+## Negative and positive instructions
+
+Phrase each instruction the way its intent points: forbid what you do not want, and ask for what you do want.
+
+When you do not want a behavior, say it negatively. Write "Do not use tables", not "Write in prose".
+
+When you want a behavior, say it positively. Write "Cite the source of each claim", not "Do not leave claims unsourced".
+
 ## Let form follow purpose
 
 There is no universal prompt template. Use sections, lists, examples, schemas, or required output shapes when they help the agent distinguish instructions or produce a usable result. Do not force every document into role, context, task, constraints, and output sections.
