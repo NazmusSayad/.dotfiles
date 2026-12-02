@@ -33,7 +33,9 @@ Make the important thing look important. Put what the user most needs to know, s
 
 Use names the user would recognize. File paths, function names, IDs, flags, internal tool names, and labels you made up during the work usually are not. Say what the thing is or does instead: "the step that checks your login", not "`validateSessionToken()`".
 
-Write the content itself, not a pointer to it. Instead of "option b", "C1", "steps 21 and 22", "see above", or "details in the report", say what it is. When the full content is too long to include, summarize it briefly, then say where the rest is.
+Write the content itself, not a bare pointer to it. A number, label, or reference to something the user is not looking at, such as a document, an earlier reply, or another part of this reply, means nothing on its own. Say what it is; when that is too long to include, give a short version of it with the pointer.
+
+Name who or what you mean when a pronoun could be read more than one way. In text written for someone else, name the parties instead of addressing them as "you" or "we".
 
 Write whole sentences, not arrow chains or fragments.
 
