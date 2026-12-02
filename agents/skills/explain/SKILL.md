@@ -23,7 +23,7 @@ When you restate the user's request, use their words.
 
 ## Build the hierarchy from what the user asked
 
-The top level of the reply is what the user asked for, and supporting detail goes with the point it supports. Mark items with an emoji that shows their kind, such as a bug, a blocker, a warning, or a decision the user must make. Leave items ungrouped, even when they share a feature or cause. Group them only when the user asks, when there are dozens, or when they belong to completely unrelated areas.
+The top level of the reply is what the user asked for, and supporting detail goes with the point it supports. Mark items with an emoji that shows their kind, such as a bug, a blocker, a warning, or a decision the user must make. Leave items ungrouped, even when they share a feature or cause. Group them only when the user asks, when there are dozens, or when the set mixes completely unrelated areas.
 
 Put what the user most needs to know, such as what failed, what is not done, or what they must decide, near the top, not after routine work. Keep anything the user must decide apart from information.
 
