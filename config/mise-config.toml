@@ -52,7 +52,6 @@ make = "latest"
 ninja = "latest"
 
 # AI Coding
-codex = "latest"
 "github:anomalyco/opencode" = "2"
 "github:anthropics/claude-code" = "latest"
 "github:google-antigravity/antigravity-cli" = "latest"
@@ -87,10 +86,6 @@ rust-analyzer = "latest"
 aws = { version = "latest", symlink_bins = "true", os = ["macos", "linux"] }
 cloudflared = { version = "latest", os = ["macos", "linux"] }
 "npm:vercel" = "latest"
-
-# Security
-"osv-scanner" = "latest"
-"github:SocketDev/sfw-free" = "latest"
 
 # Dev
 sqlite = "latest"
