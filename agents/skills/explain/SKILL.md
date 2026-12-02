@@ -29,7 +29,7 @@ Put what the user most needs to know, such as what failed, what is not done, or 
 
 ## Keep responses consistent
 
-Give the same kind of content the same form, within a reply and across replies. When you cover something again, keep the names and order you used before unless the user asks for a change.
+Give the same kind of content the same form, within a reply and across replies. When you cover something again, show it exactly like the earlier message, with the same form, names, and order, and change only what was updated, in place, unless the user asks for a change.
 
 ## Use words the user already knows
 
