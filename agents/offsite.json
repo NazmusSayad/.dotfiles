@@ -13,17 +13,6 @@
           "windows": null
         },
         "enabled": true
-      },
-      {
-        "id": "9bf2b0fe-1a89-46b3-9109-4c67d4fb0a29",
-        "provider": "claude",
-        "name": "Imam",
-        "color": null,
-        "configDir": {
-          "macos": "/Users/sayad/.claude-i",
-          "linux": "/home/sayad/.claude-i"
-        },
-        "enabled": true
       }
     ],
     "models": {
