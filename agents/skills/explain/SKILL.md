@@ -23,11 +23,9 @@ When you restate the user's request, use their words.
 
 ## Build the hierarchy from what the user asked
 
-The top level of the reply is what the user asked for. When that is a set of issues, tasks, or similar items, each item is the top level: give it its own heading with its details under it, not a bullet. Do not put items under a shared heading, even when they belong to one feature or cause, unless the user asks for groups or there are dozens of items. When the user asks for groups, the groups are the top level and the items sit under them. What you did, how you found it, and how it works sit under the point they support, and only when they help.
+The top level of the reply is what the user asked for, and supporting detail goes with the point it supports. Mark items with an emoji that shows their kind, such as a bug, a blocker, a warning, or a decision the user must make. Leave items ungrouped, even when they share a feature or cause. Group them only when the user asks, when there are dozens, or when they belong to completely unrelated areas.
 
-At the top level, describe what happens, not the machinery behind it: a change is what is now different for the user, and a cause is what went wrong, not the chain of code that led to it. Write "Search now finds names with accents", not "the query now normalizes text before matching".
-
-Make the important thing look important. Put what the user most needs to know, such as what failed, what is not done, or what they must decide, near the top, not in a closing note after a list of routine work. When every item is numbered and bolded the same, a false claim looks as minor as a wording issue. Put bold, headings, emoji, and warning marks only on what matters, and keep a label quieter than what it labels. Keep anything the user must decide apart from information. Number items only when they are a real sequence.
+Put what the user most needs to know, such as what failed, what is not done, or what they must decide, near the top, not after routine work. Keep anything the user must decide apart from information.
 
 ## Use words the user already knows
 
