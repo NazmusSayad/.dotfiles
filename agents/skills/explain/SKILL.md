@@ -35,7 +35,7 @@ Give the same kind of content the same form, within a reply and across replies. 
 
 Use names the user would recognize. File paths, function names, IDs, flags, internal tool names, and labels you made up during the work usually are not. Say what the thing is or does instead: "the step that checks your login", not "`validateSessionToken()`".
 
-Write the content itself, not a bare pointer to it. A number, label, or reference to something the user is not looking at, such as a document, an earlier reply, or another part of this reply, means nothing on its own. Say what it is; when that is too long to include, give a short version of it with the pointer.
+Do not use a bare pointer, such as a number, label, or reference, when you mention something. Say what it is; when that is too long to include, give a short version of it with the pointer.
 
 Name who or what you mean when a pronoun could be read more than one way. In text written for someone else, name the parties instead of addressing them as "you" or "we".
 
