@@ -85,6 +85,7 @@ rust-analyzer = "latest"
 # Cloud
 aws = { version = "latest", symlink_bins = "true", os = ["macos", "linux"] }
 cloudflared = { version = "latest", os = ["macos", "linux"] }
+"github:openclaw/gogcli" = "latest"
 "npm:vercel" = "latest"
 
 # Dev

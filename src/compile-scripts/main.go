@@ -21,7 +21,6 @@ func main() {
 		panic(err)
 	}
 
-	sourceDir := filepath.Join(cwd, constants.SCRIPTS_SOURCE_DIR)
 	outputDir := filepath.Join(cwd, ".local", "bin."+runtime.GOOS)
 	isWorkstation := helpers.CurrentMachine(helpers.ReadMachines()).Workstation
 
@@ -32,47 +31,52 @@ func main() {
 		panic(err)
 	}
 
-	entries, err := os.ReadDir(sourceDir)
-	if err != nil {
-		panic(err)
-	}
-
-	for _, entry := range entries {
-		if !entry.IsDir() {
-			continue
+	for _, sourceDir := range []string{
+		filepath.Join(cwd, constants.SCRIPTS_SOURCE_DIR),
+		filepath.Join(cwd, constants.DOTSYS_SCRIPTS_SOURCE_DIR),
+	} {
+		entries, err := os.ReadDir(sourceDir)
+		if err != nil {
+			panic(err)
 		}
 
-		entryName := entry.Name()
-		scriptName := entryName
-		if strings.HasSuffix(entryName, ".win") {
-			if runtime.GOOS != "windows" {
+		for _, entry := range entries {
+			if !entry.IsDir() {
 				continue
 			}
-			scriptName = strings.TrimSuffix(entryName, ".win")
-		} else if strings.HasSuffix(entryName, ".mac") {
-			if runtime.GOOS != "darwin" {
+
+			entryName := entry.Name()
+			scriptName := entryName
+			if strings.HasSuffix(entryName, ".win") {
+				if runtime.GOOS != "windows" {
+					continue
+				}
+				scriptName = strings.TrimSuffix(entryName, ".win")
+			} else if strings.HasSuffix(entryName, ".mac") {
+				if runtime.GOOS != "darwin" {
+					continue
+				}
+				scriptName = strings.TrimSuffix(entryName, ".mac")
+			} else if strings.HasSuffix(entryName, ".workstation") {
+				if !isWorkstation {
+					continue
+				}
+				scriptName = strings.TrimSuffix(entryName, ".workstation")
+			}
+
+			if scriptName == "" {
 				continue
 			}
-			scriptName = strings.TrimSuffix(entryName, ".mac")
-		} else if strings.HasSuffix(entryName, ".workstation") {
-			if !isWorkstation {
-				continue
+
+			aliasName := constants.BIN_SCRIPTS[scriptName].Exe
+			if runtime.GOOS == "linux" && constants.BIN_SCRIPTS[scriptName].LinuxExe != "" {
+				aliasName = constants.BIN_SCRIPTS[scriptName].LinuxExe
 			}
-			scriptName = strings.TrimSuffix(entryName, ".workstation")
-		}
-
-		if scriptName == "" {
-			continue
-		}
-
-		aliasName := constants.BIN_SCRIPTS[scriptName].Exe
-		if runtime.GOOS == "linux" && constants.BIN_SCRIPTS[scriptName].LinuxExe != "" {
-			aliasName = constants.BIN_SCRIPTS[scriptName].LinuxExe
-		}
-		if aliasName != "" {
-			buildScript(sourceDir, outputDir, entryName, aliasName)
-		} else {
-			buildScript(sourceDir, outputDir, entryName, scriptName)
+			if aliasName != "" {
+				buildScript(sourceDir, outputDir, entryName, aliasName)
+			} else {
+				buildScript(sourceDir, outputDir, entryName, scriptName)
+			}
 		}
 	}
 
@@ -100,9 +104,9 @@ func compileWSL() {
 }
 
 func buildScript(sourceDir string, outputDir string, entryName string, exe string) {
-	sourcePath := filepath.Join(sourceDir, entryName, "main.go")
-	if !utils.IsFileExists(sourcePath) {
-		panic(fmt.Sprintf("Source file not found: %s", sourcePath))
+	sourcePath := filepath.Join(sourceDir, entryName)
+	if !utils.IsFileExists(filepath.Join(sourcePath, "main.go")) {
+		panic(fmt.Sprintf("Source file not found: %s", filepath.Join(sourcePath, "main.go")))
 	}
 
 	binName := exe
