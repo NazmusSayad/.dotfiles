@@ -11,8 +11,8 @@
   LinkLinux: "~/.bash_profile"
 
 # Skills and AGENTS.md
-"@/agents/skills/*": "~/.agents/skills"
-"#/agents/skills/*": "~/.agents/skills"
+"@/skills/*": "~/.agents/skills"
+"#/skills/*": "~/.agents/skills"
 "@/.local/skills/*": "~/.agents/skills"
 "@/agents/AGENTS_MD.md":
   - "~/.config/opencode/AGENTS.md"

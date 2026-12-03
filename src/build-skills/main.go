@@ -30,7 +30,7 @@ func resetDir(path string) string {
 }
 
 func bundleSkills(outputDir string) {
-	skillsDir := helpers.ResolvePath("@/agents/skills")
+	skillsDir := helpers.ResolvePath("@/skills")
 	entries, err := os.ReadDir(skillsDir)
 	if err != nil {
 		panic(err)
