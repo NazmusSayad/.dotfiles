@@ -6,21 +6,19 @@ description: Drives a live browser through the global `playwright-cli` command t
 ## Guidelines
 
 - Check `playwright-cli --help [command]` instead of guessing commands or flags.
-- Commands target a snapshot ref such as `e15`, a CSS selector, or a locator such as `"getByRole('button', { name: 'Submit' })"`.
+- Commands also accept Playwright locators such as `"getByRole('button', { name: 'Submit' })"`.
 - Prefer `snapshot` over `screenshot` unless visual appearance matters.
 - Read only the part of the page you need: `find "text"` for a known element, or `snapshot --depth=4` then `snapshot <ref>` on the relevant region, going deeper when it shows only wrappers. Take a full snapshot only when these fail.
 - Prefer `open --mobile` when a mobile layout is acceptable.
 - Always run headless. Pass `--headed` only when the user asks.
-- Read attributes, values and computed styles the snapshot omits with `eval "el => ..." <ref>`.
-- Use `run-code "async page => { ... }"` for anything no command covers, including waiting for a condition instead of sleeping.
+- Wait for a condition with `run-code` instead of sleeping.
 - Prefer `webmcp-call` over driving the UI when the page lists WebMCP tools.
 - When the user needs to point at something on a page, such as for UI review, run `show --annotate`.
 
 ## Sessions
 
 - `-s=<name>` selects an isolated browser. Without it, commands share the `default` session.
-- `attach` connects to a running browser; `detach` leaves it running.
-- Close the sessions you opened when done. Use `kill-all` only for stuck browsers.
+- When done, `close` the sessions you opened and `detach` from browsers you attached to, so they keep running.
 
 ## Captures
 
