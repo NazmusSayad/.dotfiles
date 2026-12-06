@@ -111,8 +111,7 @@ yt-dlp = "latest"
 "npm:mysubs" = "latest"
 "npm:mytokens" = "latest"
 "pypi:mcp-proxy" = "latest"
-"npm:agent-browser" = { version = "latest", allow_builds = ["agent-browser"] }
-"npm:agent-desktop" = { version = "latest", allow_builds = ["agent-desktop"] }
+"github:vercel-labs/agent-desktop" = "latest"
 
 # Personal
 "npm:gityo" = "latest"
