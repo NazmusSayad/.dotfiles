@@ -36,14 +36,15 @@ func main() {
 	}
 
 	newlyCreatedFiles := []string{}
+	allUpToDate := true
 
 	for _, config := range symlinkConfigs {
 		sourcePath := helpers.ResolvePath(config.Source)
-		fmt.Println(aurora.Blue(config.Source))
+		lines := []string{}
 
 		if config.Create != "" && !utils.IsFileExists(sourcePath) {
 			if helpers.CreateSource(sourcePath, config.Create, config.InheritPerm) == nil {
-				fmt.Println(aurora.Green("+"), aurora.Faint(config.Create))
+				lines = append(lines, fmt.Sprint(aurora.Green("+"), " ", aurora.Faint(config.Create)))
 			}
 		}
 
@@ -56,7 +57,7 @@ func main() {
 						fmt.Println(aurora.Red("UNEXPECTED: Error removing linked folder: " + targetDir))
 						os.Exit(1)
 					}
-					fmt.Println(aurora.Yellow("Replaced linked folder with a real folder: " + targetDir))
+					lines = append(lines, aurora.Yellow("Replaced linked folder with a real folder: "+targetDir).String())
 				}
 			}
 		}
@@ -66,7 +67,11 @@ func main() {
 			status := helpers.LinkStatus(sourcePath, targetPath)
 			if helpers.GenerateSymlink(sourcePath, targetPath, config.InheritPerm) == nil {
 				newlyCreatedFiles = append(newlyCreatedFiles, targetPath)
-				printChange(status, "\uf0c1", target)
+				if status != "unchanged" {
+					lines = append(lines, changeLine(status, "\uf0c1", target))
+				}
+			} else {
+				allUpToDate = false
 			}
 		}
 
@@ -75,11 +80,20 @@ func main() {
 			status := helpers.CopyStatus(sourcePath, targetPath)
 			if helpers.CopyFile(sourcePath, targetPath, config.InheritPerm) == nil {
 				newlyCreatedFiles = append(newlyCreatedFiles, targetPath)
-				printChange(status, "\uf0c5", targetPath)
+				if status != "unchanged" {
+					lines = append(lines, changeLine(status, "\uf0c5", targetPath))
+				}
+			} else {
+				allUpToDate = false
 			}
 		}
 
-		fmt.Println()
+		if len(lines) > 0 {
+			allUpToDate = false
+			fmt.Println(aurora.Blue(config.Source))
+			fmt.Println(strings.Join(lines, "\n"))
+			fmt.Println()
+		}
 	}
 
 	if !helpers.IsWSL() {
@@ -93,6 +107,7 @@ func main() {
 			}) {
 				continue
 			}
+			allUpToDate = false
 			fmt.Println(aurora.Red("-"), aurora.Faint(file))
 			os.RemoveAll(file)
 		}
@@ -102,19 +117,21 @@ func main() {
 		helpers.ApplyUserOwnership(lockPath)
 	}
 
+	if allUpToDate {
+		fmt.Println(aurora.Green(fmt.Sprintf("\uf00c All %d links and copies are up to date", len(newlyCreatedFiles))))
+	}
+
 	fmt.Println()
 	opencode.Configure()
 	configureWSL()
 }
 
-func printChange(status string, icon string, target string) {
+func changeLine(status string, icon string, target string) string {
 	switch status {
 	case "added":
-		fmt.Println(aurora.Green("+"), aurora.Green(icon), target)
+		return fmt.Sprint(aurora.Green("+"), " ", aurora.Green(icon), " ", target)
 	case "updated":
-		fmt.Println(aurora.Yellow("~"), aurora.Yellow(icon), target)
-	case "unchanged":
-		fmt.Println(" ", aurora.Faint(icon), aurora.Faint(target))
+		return fmt.Sprint(aurora.Yellow("~"), " ", aurora.Yellow(icon), " ", target)
 	default:
 		panic("unknown change status: " + status)
 	}
