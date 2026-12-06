@@ -66,7 +66,7 @@ func main() {
 			status := helpers.LinkStatus(sourcePath, targetPath)
 			if helpers.GenerateSymlink(sourcePath, targetPath, config.InheritPerm) == nil {
 				newlyCreatedFiles = append(newlyCreatedFiles, targetPath)
-				printChange(status, "->", target)
+				printChange(status, "\uf0c1", target)
 			}
 		}
 
@@ -75,7 +75,7 @@ func main() {
 			status := helpers.CopyStatus(sourcePath, targetPath)
 			if helpers.CopyFile(sourcePath, targetPath, config.InheritPerm) == nil {
 				newlyCreatedFiles = append(newlyCreatedFiles, targetPath)
-				printChange(status, "=>", targetPath)
+				printChange(status, "\uf0c5", targetPath)
 			}
 		}
 
@@ -107,14 +107,14 @@ func main() {
 	configureWSL()
 }
 
-func printChange(status string, arrow string, target string) {
+func printChange(status string, icon string, target string) {
 	switch status {
 	case "added":
-		fmt.Println(aurora.Green("+"), aurora.Green(arrow), target)
+		fmt.Println(aurora.Green("+"), aurora.Green(icon), target)
 	case "updated":
-		fmt.Println(aurora.Yellow("~"), aurora.Yellow(arrow), target)
+		fmt.Println(aurora.Yellow("~"), aurora.Yellow(icon), target)
 	case "unchanged":
-		fmt.Println(" ", aurora.Faint(arrow), aurora.Faint(target))
+		fmt.Println(" ", aurora.Faint(icon), aurora.Faint(target))
 	default:
 		panic("unknown change status: " + status)
 	}
