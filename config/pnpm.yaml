@@ -1,2 +1,5 @@
 ci: false
 scriptShell: bash
+allowBuilds:
+  agent-browser: true
+  agent-desktop: true
