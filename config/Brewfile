@@ -63,11 +63,8 @@ cask "macshot"
 brew "git"
 brew "gnupg"
 
-# AI & Code Editors
-cask "visual-studio-code"
-cask "cuadriver"
-
 # Development
+cask "visual-studio-code"
 cask "tablepro"
 brew "watchman"
 brew "cocoapods"
