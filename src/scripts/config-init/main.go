@@ -43,7 +43,7 @@ func main() {
 
 		if config.Create != "" && !utils.IsFileExists(sourcePath) {
 			if helpers.CreateSource(sourcePath, config.Create, config.InheritPerm) == nil {
-				fmt.Println(aurora.Blue("+"), aurora.Faint(config.Create))
+				fmt.Println(aurora.Green("+"), aurora.Faint(config.Create))
 			}
 		}
 
@@ -63,17 +63,19 @@ func main() {
 
 		for _, target := range config.LinkTargets {
 			targetPath := helpers.ResolvePath(target)
+			status := helpers.LinkStatus(sourcePath, targetPath)
 			if helpers.GenerateSymlink(sourcePath, targetPath, config.InheritPerm) == nil {
 				newlyCreatedFiles = append(newlyCreatedFiles, targetPath)
-				fmt.Println(aurora.Blue("->"), aurora.Faint(target))
+				printChange(status, "->", target)
 			}
 		}
 
 		for _, target := range config.CopyTargets {
 			targetPath := helpers.ResolvePath(target)
+			status := helpers.CopyStatus(sourcePath, targetPath)
 			if helpers.CopyFile(sourcePath, targetPath, config.InheritPerm) == nil {
 				newlyCreatedFiles = append(newlyCreatedFiles, targetPath)
-				fmt.Println(aurora.Blue("=>"), aurora.Faint(targetPath))
+				printChange(status, "=>", targetPath)
 			}
 		}
 
@@ -91,7 +93,7 @@ func main() {
 			}) {
 				continue
 			}
-			fmt.Println(aurora.Yellow("Deleting stale link: " + file))
+			fmt.Println(aurora.Red("-"), aurora.Faint(file))
 			os.RemoveAll(file)
 		}
 
@@ -103,6 +105,19 @@ func main() {
 	fmt.Println()
 	opencode.Configure()
 	configureWSL()
+}
+
+func printChange(status string, arrow string, target string) {
+	switch status {
+	case "added":
+		fmt.Println(aurora.Green("+"), aurora.Green(arrow), target)
+	case "updated":
+		fmt.Println(aurora.Yellow("~"), aurora.Yellow(arrow), target)
+	case "unchanged":
+		fmt.Println(" ", aurora.Faint(arrow), aurora.Faint(target))
+	default:
+		panic("unknown change status: " + status)
+	}
 }
 
 func configureWSL() {

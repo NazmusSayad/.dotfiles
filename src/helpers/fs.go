@@ -1,7 +1,10 @@
 package helpers
 
 import (
+	"bytes"
+	"errors"
 	"fmt"
+	"io/fs"
 	"os"
 	"path/filepath"
 
@@ -132,6 +135,63 @@ func CreateSource(source string, kind string, inheritPerm bool) error {
 
 	return nil
 }
+
+func LinkStatus(source string, target string) string {
+	if _, err := os.Lstat(target); os.IsNotExist(err) {
+		return "added"
+	}
+	if link, err := os.Readlink(target); err == nil && link == source {
+		return "unchanged"
+	}
+	return "updated"
+}
+
+func CopyStatus(source string, target string) string {
+	if _, err := os.Lstat(target); os.IsNotExist(err) {
+		return "added"
+	}
+
+	sourceCount := 0
+	walkErr := filepath.WalkDir(source, func(sourceFile string, entry fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		sourceCount++
+		relative, _ := filepath.Rel(source, sourceFile)
+		targetFile := filepath.Join(target, relative)
+		targetInfo, err := os.Lstat(targetFile)
+		if err != nil || targetInfo.IsDir() != entry.IsDir() {
+			return errContentDiffers
+		}
+		if entry.IsDir() {
+			return nil
+		}
+		sourceData, err := os.ReadFile(sourceFile)
+		if err != nil {
+			return err
+		}
+		targetData, err := os.ReadFile(targetFile)
+		if err != nil || !bytes.Equal(sourceData, targetData) {
+			return errContentDiffers
+		}
+		return nil
+	})
+	if walkErr != nil {
+		return "updated"
+	}
+
+	targetCount := 0
+	walkErr = filepath.WalkDir(target, func(_ string, _ fs.DirEntry, err error) error {
+		targetCount++
+		return err
+	})
+	if walkErr != nil || targetCount != sourceCount {
+		return "updated"
+	}
+	return "unchanged"
+}
+
+var errContentDiffers = errors.New("content differs")
 
 func createTargetDirs(target string) ([]string, bool) {
 	targetDir := filepath.Dir(target)
