@@ -12,11 +12,6 @@
   "plugins": ["-opencode.browser"],
   "mcp": {
     "servers": {
-      "cua-driver": {
-        "disabled": true,
-        "type": "local",
-        "command": ["cua-driver", "mcp"]
-      },
       "chrome-devtools": {
         "disabled": true,
         "type": "local",

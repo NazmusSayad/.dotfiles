@@ -215,10 +215,5 @@ gnome_shortcut vicinae Vicinae "vicinae toggle" "<Super>space"
 gset org.gnome.shell.keybindings toggle-message-tray "['<Super>m']"
 gnome_shortcut vicinae-clipboard "Vicinae Clipboard History" "vicinae deeplink vicinae://launch/clipboard/history" "<Super>v"
 
-echo "Configuring computer-use-linux..."
-# Turns on the AT-SPI accessibility bridge and installs the GNOME window-control extension
-mise exec -- computer-use-linux setup >/dev/null || echo "Skipped: computer-use-linux setup"
-mise exec -- computer-use-linux setup-window-targeting >/dev/null || echo "Skipped: computer-use-linux setup-window-targeting"
-
 echo
 echo "Done. Log out and back in, then open a new terminal."
