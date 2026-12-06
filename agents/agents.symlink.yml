@@ -1,0 +1,26 @@
+# AGENTS.md
+"@/agents/AGENTS_MD.md":
+  - "~/.config/opencode/AGENTS.md"
+  - "~/.gemini/GEMINI.md"
+
+# OpenCode
+"@/agents/opencode/plugins": "~/.config/opencode/plugins"
+"@/agents/opencode/sounds": "~/.config/opencode/sounds"
+"@/agents/opencode/themes": "~/.config/opencode/themes"
+"@/agents/opencode/ext.json": "~/.opencode-ext.json"
+
+# OpenCode Desktop
+"@/agents/opencode/desktop.dat":
+  CopyWin: "$APPDATA/ai.opencode.desktop/default.dat"
+  CopyMac: "~/Library/Application Support/ai.opencode.desktop/default.dat"
+
+# CLAUDE
+"@/agents/mods": "~/.claude.mods"
+"@/agents/AGENTS_TEST.md": "~/.claude-test/CLAUDE.md"
+"@/agents/claude.json": "~/.claude-test/settings.json"
+
+# OffSite
+"@/agents/offsite.json": "~/.offsite/config.json"
+"@/agents/offsite.desktop.json":
+  LinkWin: "~/.offsite/config.local.json"
+  LinkLinux: "~/.offsite/config.local.json"

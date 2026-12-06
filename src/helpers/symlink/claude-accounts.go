@@ -33,9 +33,9 @@ var claudeSharedItems = map[string]string{
 }
 
 func readClaudeAccounts() map[string]Entry {
-	config := helpers.ReadConfig[claudeAccountsConfig]("@/config/symlink.claude.yml")
+	config := helpers.ReadConfig[claudeAccountsConfig]("@/agents/agents.claude.yml")
 	if config.ClaudeMd == "" || config.ClaudeJson == "" {
-		panic("SYMLINK: CLAUDE.md or claude.json is missing in symlink.claude.yml")
+		panic("SYMLINK: CLAUDE.md or claude.json is missing in agents.claude.yml")
 	}
 
 	primary := "~/.claude"

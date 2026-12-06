@@ -109,7 +109,7 @@ func (e Entry) resolve() ([]string, []string) {
 
 func ReadConfigs() []Config {
 	entries := map[string][]Entry{}
-	for _, path := range []string{"@/config/symlink.yml", "#/symlink.yml"} {
+	for _, path := range []string{"@/config/symlink.yml", "@/agents/agents.symlink.yml", "#/symlink.yml"} {
 		if strings.HasPrefix(path, "#/") && !utils.IsFileExists(helpers.ResolvePath(path)) {
 			continue
 		}
@@ -148,6 +148,8 @@ func ReadConfigs() []Config {
 			configs = append(configs, config)
 		}
 	}
+
+	configs = append(configs, readSkills()...)
 
 	targetSources := map[string]string{}
 	for _, config := range configs {
