@@ -12,7 +12,7 @@ Each command prints the page URL, title, the Playwright code it ran, and a link 
 ## Guidelines
 
 - Prefer `snapshot` over `screenshot` unless visual appearance matters.
-- On large pages, use `find "text"`, `find --regex "/pattern/i"`, or `snapshot --depth=N` followed by `snapshot <ref>` instead of reading the whole snapshot.
+- Read only the part of the page you need. To reach a known element, use `find "text"` or `find --regex "/pattern/i"`, with `--max-results` for common words. To survey an unfamiliar page, run `snapshot --depth=4`, then `snapshot <ref>` on the region that matters, raising the depth one step at a time when the result shows only wrappers. Take a full-page `snapshot` only after these fail to show what you need, because one full snapshot of a content page can exceed 30,000 tokens.
 - Prefer `open --mobile` when a mobile layout is acceptable.
 - Always run headless. Pass `--headed` to `open` only when the user explicitly requested not to run in headless mode.
 - Read attributes, values and computed styles that the snapshot omits with `eval "el => ..." <ref>`.
