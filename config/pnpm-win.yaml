@@ -2,6 +2,3 @@ ci: false
 scriptShell: bash
 virtual-store-dir: C:\.pnpm
 virtual-store-dir-max-length: 40
-allowBuilds:
-  agent-browser: true
-  agent-desktop: true
