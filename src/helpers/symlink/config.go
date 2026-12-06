@@ -107,7 +107,11 @@ func (e Entry) resolve() ([]string, []string) {
 	return []string(linkTargets), []string(copyTargets)
 }
 
-func ReadConfigs() []Config {
+type ReadConfigsOptions struct {
+	SyncGithubSkills bool
+}
+
+func ReadConfigs(options ReadConfigsOptions) []Config {
 	entries := map[string][]Entry{}
 	for _, path := range []string{"@/config/symlink.yml", "@/agents/agents.symlink.yml", "#/symlink.yml"} {
 		if strings.HasPrefix(path, "#/") && !utils.IsFileExists(helpers.ResolvePath(path)) {
@@ -149,7 +153,9 @@ func ReadConfigs() []Config {
 		}
 	}
 
-	configs = append(configs, readSkills()...)
+	if options.SyncGithubSkills {
+		configs = append(configs, getSkillsSymlinks()...)
+	}
 
 	targetSources := map[string]string{}
 	for _, config := range configs {

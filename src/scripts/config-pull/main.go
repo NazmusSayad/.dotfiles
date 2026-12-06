@@ -13,7 +13,7 @@ import (
 
 func main() {
 	helpers.EnsureAdminExecution()
-	symlinkConfigs := symlink.ReadConfigs()
+	symlinkConfigs := symlink.ReadConfigs(symlink.ReadConfigsOptions{})
 
 	if len(symlinkConfigs) == 0 {
 		fmt.Println("No copy configurations found.")

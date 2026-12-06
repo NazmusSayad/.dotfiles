@@ -26,8 +26,10 @@ func main() {
 		fmt.Println(aurora.Red("UNEXPECTED: " + err.Error()))
 		os.Exit(1)
 	}
-	symlinkConfigs := symlink.ReadConfigs()
 
+	symlinkConfigs := symlink.ReadConfigs(symlink.ReadConfigsOptions{
+		SyncGithubSkills: true,
+	})
 	if len(symlinkConfigs) == 0 {
 		fmt.Println("No symlink configurations found.")
 		os.Exit(1)
