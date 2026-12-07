@@ -4,6 +4,7 @@ apt:
   - curl
   - build-essential
   - openssh-server
+  - htop
 
   # Shells
   - ttyd
@@ -37,7 +38,10 @@ apt:
 
   # Desktop
   - gnome-shell-extension-manager
+  - gnome-shell-extension-gsconnect
   - wl-clipboard
+  - ydotool
+  - xdotool
 
   # Fonts
   - fonts-ibm-plex
@@ -92,6 +96,9 @@ deb:
   - id: openlogi
     github: https://github.com/AprilNEA/OpenLogi
     asset: linux-amd64\.deb$
+  - id: wdotool
+    github: https://github.com/cushycush/wdotool
+    asset: _amd64\.deb$
 
 script:
   - id: vicinae
