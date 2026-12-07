@@ -43,6 +43,10 @@ apt:
   - ydotool
   - xdotool
 
+  # Clipboard Manager
+  - gpaste-2
+  - gnome-shell-extension-gpaste
+
   # Fonts
   - fonts-ibm-plex
 
@@ -99,8 +103,3 @@ deb:
   - id: wdotool
     github: https://github.com/cushycush/wdotool
     asset: _amd64\.deb$
-
-script:
-  - id: vicinae
-    install: curl -fsSL https://vicinae.com/install | bash
-    uninstall: curl -fsSL https://vicinae.com/install | bash -s -- --uninstall

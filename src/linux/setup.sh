@@ -107,19 +107,13 @@ else
 	echo "Skipped: kanata service not linked (run config-init first)"
 fi
 
-echo "Starting Vicinae launcher..."
-if command -v vicinae >/dev/null; then
-	systemctl --user enable --now vicinae.service
-	# GNOME extension that lets Vicinae see the clipboard (without it, Clipboard History says "Clipboard monitoring unavailable")
-	vicinae_ext=vicinae@dagimg-dot
-	vicinae_ext_url="$(curl -fsSL https://api.github.com/repos/vicinaehq/gnome-extension/releases/latest | jq -r '.assets[] | select(.name | endswith(".zip")) | .browser_download_url' | head -1)"
-	vicinae_ext_zip="$(mktemp --suffix=.zip)"
-	curl -fsSL -o "$vicinae_ext_zip" "$vicinae_ext_url"
-	gnome-extensions install --force "$vicinae_ext_zip"
-	rm -f "$vicinae_ext_zip"
-	gnome-extensions enable "$vicinae_ext" 2>/dev/null || gsettings_list_add org.gnome.shell enabled-extensions "$vicinae_ext"
+echo "Enabling GPaste clipboard manager..."
+if command -v gpaste-client >/dev/null; then
+	# GNOME extension that shows the clipboard history menu in the top bar
+	gpaste_ext=GPaste@gnome-shell-extensions.gnome.org
+	gnome-extensions enable "$gpaste_ext" 2>/dev/null || gsettings_list_add org.gnome.shell enabled-extensions "$gpaste_ext"
 else
-	echo "Skipped: Vicinae not installed"
+	echo "Skipped: GPaste not installed (run 'psy apt' first)"
 fi
 
 echo "Starting Slack manager timer..."
@@ -198,22 +192,9 @@ gset io.github.celluloid-player.Celluloid draggable-video-area-enable true
 gset io.github.celluloid-player.Celluloid mpv-config-enable true
 gset io.github.celluloid-player.Celluloid mpv-config-file "file://$HOME/.config/mpv/mpv.conf"
 
-# Adds a GNOME keyboard shortcut: id, name, command, key
-gnome_shortcut() {
-	local path=/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/$1/
-	gset "org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:$path" name "$2"
-	gset "org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:$path" command "$3"
-	gset "org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:$path" binding "$4"
-	gsettings_list_add org.gnome.settings-daemon.plugins.media-keys custom-keybindings "$path" 2>/dev/null || echo "Skipped: shortcut $2"
-}
-
-# Vicinae can't register global shortcuts on GNOME, so GNOME shortcuts open it. Super is the physical Ctrl key, since Ctrl and Win are swapped
-# Only one keyboard layout, so Super+Space doesn't need to switch layouts
-gset org.gnome.desktop.wm.keybindings switch-input-source "['XF86Keyboard']"
-gnome_shortcut vicinae Vicinae "vicinae toggle" "<Super>space"
-# Clipboard history on Super+V like Windows' Win+V; the notification list keeps Super+M
+# Clipboard history on Super+V like Windows' Win+V; the notification list keeps Super+M. Super is the physical Ctrl key, since Ctrl and Win are swapped
 gset org.gnome.shell.keybindings toggle-message-tray "['<Super>m']"
-gnome_shortcut vicinae-clipboard "Vicinae Clipboard History" "vicinae deeplink vicinae://launch/clipboard/history" "<Super>v"
+gset org.gnome.GPaste show-history '<Super>v'
 
 echo
 echo "Done. Log out and back in, then open a new terminal."
