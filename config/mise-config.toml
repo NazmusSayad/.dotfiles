@@ -112,6 +112,7 @@ yt-dlp = "latest"
 "npm:mytokens" = "latest"
 "pypi:mcp-proxy" = "latest"
 "github:vercel-labs/agent-desktop" = "latest"
+"github:grigio/obs-cmd" = "latest"
 
 # Personal
 "npm:gityo" = "latest"

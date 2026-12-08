@@ -52,6 +52,10 @@
   CopyLinux: "~/.config/obs-studio/basic"
 "@/config/obs/user-linux.ini":
   CopyLinux: "~/.config/obs-studio/user.ini"
+"@/config/obs/websocket.json":
+  CopyWin: "$APPDATA/obs-studio/plugin_config/obs-websocket/config.json"
+  CopyMac: "~/Library/Application Support/obs-studio/plugin_config/obs-websocket/config.json"
+  CopyLinux: "~/.config/obs-studio/plugin_config/obs-websocket/config.json"
 
 # mpv
 "@/config/mpv":
