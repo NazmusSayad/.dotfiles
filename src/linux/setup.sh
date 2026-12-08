@@ -151,6 +151,17 @@ profile react-native-devtools "@{HOME}/.cache/dotslash/**/React Native DevTools"
 EOF
 sudo apparmor_parser -r /etc/apparmor.d/react-native-devtools
 
+echo "Allowing $USER to mount drives over SSH..."
+# agents-server mounts /run/media/$USER/<label> from SSH, where polkit cannot ask for a password
+sudo tee /etc/polkit-1/rules.d/50-dotfiles-udisks-mount.rules >/dev/null <<EOF
+polkit.addRule(function (action, subject) {
+	var actions = ["filesystem-mount", "filesystem-mount-system", "filesystem-mount-other-seat"];
+	if (subject.user == "$USER" && actions.indexOf(action.id.replace("org.freedesktop.udisks2.", "")) >= 0) {
+		return polkit.Result.YES;
+	}
+});
+EOF
+
 echo "Configuring GNOME settings..."
 gset() {
 	gsettings set "$@" 2>/dev/null || echo "Skipped: gsettings set $*"
