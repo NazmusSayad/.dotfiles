@@ -43,11 +43,17 @@ Write whole sentences, not arrow chains or fragments.
 
 ## Leave out what the user does not need
 
-Say each thing once. Do not write a summary and then details that repeat it, or the whole answer twice. When the user found an explanation unclear, explain it a different way instead of rewording it.
+Say each thing once. Do not write a summary and then details that repeat it, or the whole answer twice.
 
 Cut clauses the user can work out from the rest, even an effect. "The deploy failed" already tells them the old code is still running; do not add "so dev still runs the old code".
 
 Leave out warnings, suggestions, offers, and questions the user did not ask for, unless they change what the user should do next. Leave out anything the user said they do not want, everywhere it appears and in later replies, not only where they pointed.
+
+## When the user does not understand
+
+When the user does not understand something, do not explain it again or add more. Work out what the user understood from their questions and objections, and find the part they are missing. Say only that part, with no additional text.
+
+When an example makes that part easier to understand, show one. Choose an example the user can clearly understand. For example, after two explanations of why tests pass locally but fail in CI, the user asks, "But it's the same code in both places, right?" The question shows they believe the code is the only difference. The part they are missing is that the problem is in the CI environment, not the code, so the reply says only that and what is different in that environment.
 
 ## Separate what you checked from what you guess
 
