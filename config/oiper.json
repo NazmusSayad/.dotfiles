@@ -195,7 +195,7 @@
       "name": "OffSite",
       "overlayShowName": true,
       "overlayStyle": "line",
-      "transcribeAsrId": "openrouter-scribe"
+      "transcribeAsrId": "elevenlabs-scribe"
     }
   ],
   "snippets": [
