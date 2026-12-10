@@ -81,7 +81,6 @@
     "autoSubmit.macos": "Disabled",
     "autoSubmit.windows": "Disabled",
     "enhancementLlmId": "cerebras-gpt-oss-120b",
-    "enhancementType": "text-lv2",
     "hotkeyHold.linux": [
       "ShiftLeft+ControlLeft",
       "ShiftLeft+MetaLeft",
@@ -113,7 +112,7 @@
     "language": "en",
     "mode": "oiper",
     "name": "English",
-    "oiperModel": "standard",
+    "oiperModel": "ultimate",
     "overlayStyle": "block",
     "transcribeAsrId": "groq-whisper",
     "transcribeAsrModel": "parakeet:parakeet-tdt-0.6b-v3"
@@ -125,29 +124,6 @@
   "injectionMethod.windows": "Ctrl+V",
   "localModelLoading": "on-recording-start",
   "profiles": [
-    {
-      "autoSubmit.linux": "Disabled",
-      "autoSubmit.macos": "Disabled",
-      "autoSubmit.windows": "Disabled",
-      "enhancementLlmId": "cerebras-gpt-oss-120b",
-      "hotkeyHold.linux": [
-        "AltGr+MetaRight"
-      ],
-      "hotkeyHold.macos": [
-        "ShiftRight+ControlRight",
-        "ShiftRight+MetaRight"
-      ],
-      "hotkeyHold.windows": [
-        "AltGr+MetaRight"
-      ],
-      "hotkeyToggle.macos": [],
-      "id": "transcribe-profile",
-      "language": "en",
-      "mode": "local",
-      "name": "Transcribe",
-      "transcribeAsrId": "groq-whisper",
-      "transcribeAsrModel": "parakeet:parakeet-tdt-0.6b-v3"
-    },
     {
       "autoSubmit.linux": "Disabled",
       "autoSubmit.macos": "Disabled",
