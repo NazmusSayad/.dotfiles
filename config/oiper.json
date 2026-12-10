@@ -113,8 +113,7 @@
     "language": "en",
     "mode": "oiper",
     "name": "English",
-    "oiperAsrId": "quality",
-    "oiperLlmId": "poke",
+    "oiperModel": "standard",
     "overlayStyle": "block",
     "transcribeAsrId": "groq-whisper",
     "transcribeAsrModel": "parakeet:parakeet-tdt-0.6b-v3"
@@ -146,8 +145,6 @@
       "language": "en",
       "mode": "local",
       "name": "Transcribe",
-      "oiperAsrId": "quality",
-      "oiperLlmId": "poke",
       "transcribeAsrId": "groq-whisper",
       "transcribeAsrModel": "parakeet:parakeet-tdt-0.6b-v3"
     },
