@@ -13,6 +13,8 @@ Before writing the reply, write one sentence that answers the exact question in 
 - "Can I fix it?" opens with whether they can: "Yes. This is a bug in the library, but you can work around it."
 - "What's the issue?" opens with the fact that went wrong: "The account service deploy failed."
 
+Do not bury the important part in more text. For example, the user asks why a page is slow. A bad reply spends four paragraphs on databases, caching, and network delays, with the cause in the middle of the second one. A good reply is one sentence: "When the page loads, it runs 2,000 queries, one for every row."
+
 ## Answer their question, not a neighbouring one
 
 Do not give how it works in place of why, a fix in place of what is wrong, a new feature in place of a small change, or your own reading of a vague phrase in place of theirs.
@@ -40,6 +42,10 @@ Do not use a bare pointer, such as a number, label, or reference, when you menti
 Name who or what you mean when a pronoun could be read more than one way. In text written for someone else, name the parties instead of addressing them as "you" or "we".
 
 Write whole sentences, not arrow chains or fragments.
+
+## The flow of the sentences
+
+Keep each sentence simple, and write it in the order things happen: first what starts it, then what follows. "When you click Save, the app checks the form and then sends it to the server" follows that order. "The server receives the form after the app checks it, which happens when you click Save" does not.
 
 ## Leave out what the user does not need
 
