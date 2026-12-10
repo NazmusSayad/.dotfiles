@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"strings"
 	"time"
 
 	"dotfiles/src/utils"
@@ -29,6 +30,12 @@ func EnsureAdminExecution() {
 	}
 
 	if utils.IsCommandInPath("sudo") {
+		if password := CurrentMachinePassword(); password != "" {
+			if err := validateSudoWithPassword(password); err != nil {
+				fmt.Println("Failed to run sudo as admin.")
+				os.Exit(1)
+			}
+		}
 		cmd := exec.Command("sudo", append([]string{exe}, os.Args[1:]...)...)
 		cmd.Stdin = os.Stdin
 		cmd.Stdout = os.Stdout
@@ -53,7 +60,13 @@ func AuthenticateSudo() {
 	}
 
 	fmt.Println("◯", aurora.Faint("Asking for admin access..."))
-	if err := ExecNativeCommand([]string{"sudo", "--validate"}); err != nil {
+	var err error
+	if password := CurrentMachinePassword(); password != "" {
+		err = validateSudoWithPassword(password)
+	} else {
+		err = ExecNativeCommand([]string{"sudo", "--validate"})
+	}
+	if err != nil {
 		fmt.Println(aurora.Red("Failed to get admin access: " + err.Error()))
 		os.Exit(1)
 	}
@@ -66,4 +79,12 @@ func AuthenticateSudo() {
 			exec.Command("sudo", "--non-interactive", "--validate").Run()
 		}
 	}()
+}
+
+func validateSudoWithPassword(password string) error {
+	cmd := exec.Command("sudo", "--stdin", "--prompt=", "--validate")
+	cmd.Stdin = strings.NewReader(password + "\n")
+	cmd.Stdout = os.Stdout
+	cmd.Stderr = os.Stderr
+	return cmd.Run()
 }
