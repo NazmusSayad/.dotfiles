@@ -36,7 +36,7 @@ When useful, mark a statement with an emoji that shows its kind: a note, a warni
 
 Prefer visualizing instead of describing. When an answer has a shape, like a flow, structure, comparison, trend, timeline, or before/after, answer it with a diagram, chart, or image instead of prose. Use `offsite:chat` skill to visualize.
 
-Use the `explain` skill to learn more.
+Use the `explain` skill to communicate better.
 
 ## Guidelines
 
