@@ -27,6 +27,7 @@ type Machine struct {
 	Notes       []string `yaml:"Notes"`
 	Workstation bool     `yaml:"Workstation"`
 	SSH         []string `yaml:"SSH"`
+	PasswordEnv string   `yaml:"PasswordEnv"`
 }
 
 func ReadMachines() []Machine {
