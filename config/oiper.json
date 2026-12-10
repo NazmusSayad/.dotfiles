@@ -159,7 +159,7 @@
       "name": "Bangla",
       "overlayShowName": true,
       "overlayStyle": "bars",
-      "transcribeAsrId": "openrouter-scribe"
+      "transcribeAsrId": "elevenlabs-scribe"
     },
     {
       "autoSubmit.linux": "Disabled",
