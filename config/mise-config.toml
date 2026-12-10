@@ -57,7 +57,6 @@ ninja = "latest"
 "github:google-antigravity/antigravity-cli" = "latest"
 "github:NazmusSayad/offsite" = "latest"
 
-
 # JS/TS Runtime
 node = "latest"
 bun = "latest"
