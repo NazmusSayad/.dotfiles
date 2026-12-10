@@ -53,6 +53,10 @@ func (machine Machine) SSHHost() string {
 	return ""
 }
 
+func CurrentMachinePassword() string {
+	return os.Getenv(CurrentMachine(ReadMachines()).PasswordEnv)
+}
+
 func CurrentMachine(machines []Machine) Machine {
 	path := ResolvePath(machineFile)
 	data, err := os.ReadFile(path)
