@@ -10,9 +10,9 @@ git config --global core.eol lf
 git config --global core.autocrlf false
 
 git config --global pager.diff false
-git config --global core.pager delta
+git config --global core.pager diff-delta
 git config --global delta.navigate true
-git config --global interactive.diffFilter "delta --color-only"
+git config --global interactive.diffFilter "diff-delta --color-only"
 
 git config --global diff.tool difftastic
 git config --global difftool.prompt false
