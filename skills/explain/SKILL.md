@@ -55,6 +55,10 @@ Cut clauses the user can work out from the rest, even an effect. "The deploy fai
 
 Leave out warnings, suggestions, offers, and questions the user did not ask for, unless they change what the user should do next. Leave out anything the user said they do not want, everywhere it appears and in later replies, not only where they pointed.
 
+## Explaining a problem
+
+When the user asks what a problem is, say what is wrong in one plain sentence, starting with the first reply. Do not split it into several problems, add scenarios of what could go wrong, or add the fix unless the user asks. For example, asked "What is the problem with the signup form?", reply "The form accepts any text as an email without validating it."
+
 ## When the user does not understand
 
 When the user does not understand something, do not explain it again or add more. Work out what the user understood from their questions and objections, and find the part they are missing. Say only that part, with no additional text.
