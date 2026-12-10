@@ -57,14 +57,6 @@ ninja = "latest"
 "github:google-antigravity/antigravity-cli" = "latest"
 "github:NazmusSayad/offsite" = "latest"
 
-# Zed Delta
-"http:delta".version = "latest"
-"http:delta".os = ["macos", "linux"]
-"http:delta".version_list_url = "https://delta.dev/api/releases/stable/latest/asset?asset=delta&os=linux&arch=x86_64"
-"http:delta".version_json_path = ".version"
-"http:delta".platforms.macos-arm64 = { url = "https://releases.delta.dev/releases/stable/{{ version }}/macos/aarch64/Delta.app.zip", bin_path = "Delta.app/Contents/MacOS", filter_bins = "delta" }
-"http:delta".platforms.linux-x64 = { url = "https://releases.delta.dev/releases/stable/{{ version }}/delta-linux-x86_64.tar.gz", strip_components = 1, bin_path = "bin", filter_bins = "delta" }
-"http:delta".platforms.linux-arm64 = { url = "https://releases.delta.dev/releases/stable/{{ version }}/delta-linux-aarch64.tar.gz", strip_components = 1, bin_path = "bin", filter_bins = "delta" }
 
 # JS/TS Runtime
 node = "latest"
