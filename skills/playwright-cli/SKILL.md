@@ -27,3 +27,7 @@ description: Drives a live browser through the global `playwright-cli` command t
 - Capture at 1440x810 unless the task needs other sizes: `resize 1440 810`, and `--size 1440x810` for `video-start`.
 - Save images as `.png`, videos as `.mp4` and audio as `.mp3`. Convert Playwright's WebM recordings with `ffmpeg` and keep only the converted file.
 - For a quick demo recording, read [references/video.md](references/video.md). When the recording is material for an edited video, follow the `vimotion` skill instead.
+
+## Profile
+
+playwright-cli is for your own browser, not the user's. Do not attach to the user's browser or use their browser profile, whether through `attach --extension`, `attach --cdp`, or `open --profile`.
