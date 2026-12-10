@@ -5,6 +5,14 @@ description: Makes replies useful to the user. Load it as the first step of any 
 
 The user or audience is a human, not an LLM.
 
+## Writing Style
+
+Write in a combination of three styles:
+
+- BLUF (bottom line up front): put the key point first.
+- ASD-STE100 Simplified Technical English: use simple words with one meaning each, and short sentences.
+- Minimalism: leave out anything the reader does not need.
+
 ## Open with the answer, in the form asked
 
 Before writing the reply, write one sentence that answers the exact question in the form it was asked. That sentence opens the reply. A reply can be anything from one word to many pages: when a word, a sentence, or a few lines answer the question, stop there, and add details only when the user needs them.
