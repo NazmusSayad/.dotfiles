@@ -110,7 +110,7 @@
     ],
     "id": "default",
     "mode": "oiper",
-    "name": "English",
+    "name": "Default",
     "oiperModel": "ultimate",
     "overlayStyle": "block",
     "transcribeAsrId": "groq-whisper",
