@@ -114,8 +114,7 @@
     "name": "Default",
     "oiperModel": "ultimate",
     "overlayStyle": "block",
-    "transcribeAsrId": "groq-whisper",
-    "transcribeAsrModel": "parakeet:parakeet-tdt-0.6b-v3"
+    "transcribeAsrId": "elevenlabs-scribe"
   },
   "enableMultipleHotkeys": true,
   "historyRetentionDays": 0,
