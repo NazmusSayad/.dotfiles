@@ -34,7 +34,45 @@
     }
   },
   "codex": {
-    "enabled": false
+    "enabled": true,
+    "accounts": [
+      {
+        "id": "387957b6-bd64-45bd-9b66-ed1d8b1fb6d0",
+        "provider": "codex",
+        "name": "Sayad",
+        "color": null,
+        "configDir": {
+          "macos": null
+        },
+        "enabled": true
+      }
+    ],
+    "models": {
+      "gpt-6.2-sol": {
+        "hidden": true
+      },
+      "gpt-6.2-astra": {
+        "hidden": true
+      },
+      "gpt-6.1-terra": {
+        "hidden": true
+      },
+      "gpt-6.1-sol": {
+        "hidden": true
+      },
+      "gpt-6-astra": {
+        "hidden": true
+      },
+      "gpt-6-sol": {
+        "hidden": true
+      },
+      "gpt-6-luna": {
+        "hidden": true
+      },
+      "gpt-5.6-luna": {
+        "hidden": true
+      }
+    }
   },
   "opencode": {
     "enabled": false
