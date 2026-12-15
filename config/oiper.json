@@ -109,6 +109,7 @@
       "ShiftRight+MetaLeft"
     ],
     "id": "default",
+    "language": "bn",
     "mode": "oiper",
     "name": "Default",
     "oiperModel": "ultimate",
@@ -123,43 +124,6 @@
   "injectionMethod.windows": "Ctrl+V",
   "localModelLoading": "on-recording-start",
   "profiles": [
-    {
-      "autoSubmit.linux": "Disabled",
-      "autoSubmit.macos": "Disabled",
-      "autoSubmit.windows": "Disabled",
-      "enhancementLlmId": "cerebras-gpt-oss-120b",
-      "enhancementType": "text-lv1",
-      "hotkeyHold.linux": [
-        "ShiftLeft+Alt",
-        "ShiftLeft+F15"
-      ],
-      "hotkeyHold.macos": [
-        "ShiftLeft+Alt",
-        "ControlLeft+Alt",
-        "MetaLeft+ControlLeft",
-        "ShiftLeft+F15"
-      ],
-      "hotkeyHold.windows": [
-        "ShiftLeft+Alt",
-        "ShiftLeft+F15"
-      ],
-      "hotkeyToggle.linux": [
-        "ShiftRight+Alt"
-      ],
-      "hotkeyToggle.macos": [
-        "ShiftRight+Alt"
-      ],
-      "hotkeyToggle.windows": [
-        "ShiftRight+Alt"
-      ],
-      "id": "prompt-profile",
-      "language": "bn",
-      "mode": "cloud",
-      "name": "Bangla",
-      "overlayShowName": true,
-      "overlayStyle": "bars",
-      "transcribeAsrId": "elevenlabs-scribe"
-    },
     {
       "autoSubmit.linux": "Disabled",
       "autoSubmit.macos": "Disabled",
