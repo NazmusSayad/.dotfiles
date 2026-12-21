@@ -103,3 +103,21 @@ deb:
   - id: wdotool
     github: https://github.com/cushycush/wdotool
     asset: _amd64\.deb$
+
+script:
+  # Mozilla's APT repo: not in mise, snap or Ubuntu's apt
+  - id: firefox-devedition
+    install: |
+      set -e
+      key=/etc/apt/keyrings/packages.mozilla.org.asc
+      install -d -m 0755 /etc/apt/keyrings
+      curl -fsSL https://packages.mozilla.org/apt/repo-signing-key.gpg -o "$key"
+      gpg --show-keys --with-colons "$key" | grep -q '^fpr:*35BAA0B33E9EB396F59CA838C0BA5CE6DC6315A3:'
+      printf '%s\n' 'Types: deb' 'URIs: https://packages.mozilla.org/apt' 'Suites: mozilla' 'Components: main' "Signed-By: $key" >/etc/apt/sources.list.d/mozilla.sources
+      apt-get update
+      apt-get install -y firefox-devedition
+    uninstall: |
+      set -e
+      apt-get purge -y firefox-devedition
+      rm -f /etc/apt/sources.list.d/mozilla.sources /etc/apt/keyrings/packages.mozilla.org.asc
+      apt-get update
