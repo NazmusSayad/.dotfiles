@@ -26,7 +26,7 @@ description: Drives a live browser through the global `playwright-cli` command t
 - When a change alters how something looks, capture each affected scenario as `<scenario>-before.png` and `<scenario>-after.png` in the same state. For the before state, run `git stash push -- <files being compared>`, capture, then `git stash pop` and capture the after state. If the pop fails, stop and tell the user. List both paths for the user.
 - Capture at 1440x810 unless the task needs other sizes: `resize 1440 810`, and `--size 1440x810` for `video-start`.
 - Save images as `.png`, videos as `.mp4` and audio as `.mp3`. Convert Playwright's WebM recordings with `ffmpeg` and keep only the converted file.
-- For a quick demo recording, read [references/video.md](references/video.md). When the recording is material for an edited video, follow the `vimotion` skill instead.
+- For a quick demo recording, read [references/video.md](references/video.md). When the user has invoked the `vimotion` skill, follow its capture rules instead.
 
 ## Profile
 

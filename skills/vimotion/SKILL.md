@@ -1,6 +1,9 @@
 ---
 name: vimotion
-description: Makes a complete video with story, music and motion in Remotion. Use when creating an edited video with remotion.
+description: Makes a complete video with story, music and motion in Remotion.
+
+disable-model-invocation: true
+metadata: { opencode/autoinvoke: false }
 ---
 
 ## Rules
