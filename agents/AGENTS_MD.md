@@ -34,7 +34,7 @@ Before stating a cause, status, or fact as certain, double-check it against the 
 
 When useful, mark a statement with an emoji that shows its kind: a note, a warning or caveat, an error or blocker, a consequential assumption, a question that needs the user's input, or who must act. Choose the emoji by that kind, never by the statement's subject.
 
-Prefer visualizing instead of describing. When an answer has a shape, like a flow, structure, comparison, trend, timeline, or before/after, answer it with a diagram, chart, or image instead of prose. Use `offsite:chat` skill to visualize.
+Prefer visualizing. When an answer has a shape, like a flow, structure, comparison, trend, timeline, or before/after, answer it with a diagram, chart, or image. Do not use prose, ASCII, or text drawings for it. Use `offsite:chat` skill to visualize.
 
 Use the `explain` skill to communicate better.
 
