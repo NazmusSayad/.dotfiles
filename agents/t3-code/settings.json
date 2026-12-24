@@ -40,8 +40,37 @@
   "projectSettingsFolded": true,
   "providerDisplayNamesMigrated": true,
   "idleCompaction": "onReturn",
+  "snoozeLimitedThreads": true,
+  "autoResumeLimitedThreads": true,
   "defaultTheme": "offsite",
   "defaultThemeSetAt": "2026-12-24T16:44:39.223Z",
+  "defaultSidebarRowLayout": {
+    "top": [
+      "projectIcon",
+      "title:truncate"
+    ],
+    "middle": [
+      "environment:compact",
+      "projectName",
+      "branch:wide",
+      "spacer",
+      "time"
+    ],
+    "bottom": [],
+    "hidden": [
+      "terminals",
+      "subagents",
+      "pullRequest",
+      "issues",
+      "agents"
+    ]
+  },
+  "defaultSidebarRowLayoutSetAt": "2026-12-24T17:07:23.000Z",
+  "addProjectBaseDirectory": "~/Desktop",
+  "textGenerationModelSelection": {
+    "instanceId": "claudeAgent",
+    "model": "claude-haiku-5-5"
+  },
   "providerInstances": {
     "codex": {
       "driver": "codex",
