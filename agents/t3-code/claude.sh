@@ -12,4 +12,5 @@ IFS= read -r first
 first=$(jq -c --rawfile prompt "$prompt" \
   'if .request.subtype == "initialize" then .request.appendSystemPrompt = $prompt else . end' <<<"$first")
 
-exec claude "$@" < <(printf '%s\n' "$first"; exec cat)
+# Hide every T3 Code tool except html_preview and html_render. Claude can only block names, so this blocks every first letter but h.
+exec claude --disallowedTools mcp__t3-code__{{a..g},{i..z}}\* "$@" < <(printf '%s\n' "$first"; exec cat)

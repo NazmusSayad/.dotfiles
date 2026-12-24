@@ -56,7 +56,6 @@
       "ReportFindings",
       "ScheduleWakeup",
       "RemoteTrigger",
-      "mcp__t3-code",
       "mcp__claude-code-remote"
     ],
     "defaultMode": "bypassPermissions",
