@@ -98,7 +98,7 @@ lazydocker = "latest"
 "github:boyter/scc" = "latest"
 "github:NazmusSayad/makefmt" = "latest"
 
-# Media
+# Graphics
 blender = "latest"
 
 # Web
