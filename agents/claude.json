@@ -55,7 +55,8 @@
       "DesignSync",
       "ReportFindings",
       "ScheduleWakeup",
-      "RemoteTrigger"
+      "RemoteTrigger",
+      "mcp__claude-code-remote"
     ],
     "defaultMode": "bypassPermissions",
     "disableAutoMode": "disable"
