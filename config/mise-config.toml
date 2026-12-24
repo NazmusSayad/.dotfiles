@@ -98,6 +98,9 @@ lazydocker = "latest"
 "github:boyter/scc" = "latest"
 "github:NazmusSayad/makefmt" = "latest"
 
+# Media
+blender = "latest"
+
 # Web
 yt-dlp = "latest"
 "npm:serve" = "latest"
