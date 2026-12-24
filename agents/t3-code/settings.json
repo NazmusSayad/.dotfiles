@@ -41,7 +41,7 @@
   "providerDisplayNamesMigrated": true,
   "idleCompaction": "onReturn",
   "defaultTheme": "offsite",
-  "defaultThemeSetAt": "2026-12-24T16:39:20.044Z",
+  "defaultThemeSetAt": "2026-12-24T16:44:39.223Z",
   "providerInstances": {
     "codex": {
       "driver": "codex",
