@@ -141,6 +141,7 @@
   "theme": "auto",
   "editorMode": "normal",
   "autoCompactEnabled": true,
+  "autoCompactWindow": 400000,
   "switchModelsOnFlag": true,
   "fileCheckpointingEnabled": false,
   "showTurnDuration": false,
