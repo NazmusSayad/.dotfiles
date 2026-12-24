@@ -43,6 +43,30 @@
   "idleCompaction": "onReturn",
   "snoozeLimitedThreads": true,
   "autoResumeLimitedThreads": true,
+  "snoozePresets": [
+    {
+      "kind": "after",
+      "minutes": 60
+    },
+    {
+      "kind": "after",
+      "minutes": 180
+    },
+    {
+      "kind": "at",
+      "day": "tomorrow",
+      "time": "09:00"
+    },
+    {
+      "kind": "at",
+      "day": "sunday",
+      "time": "09:00"
+    },
+    {
+      "kind": "after",
+      "minutes": 43200
+    }
+  ],
   "defaultTheme": "offsite",
   "defaultThemeSetAt": "2026-12-24T16:44:39.223Z",
   "defaultSidebarRowLayout": {
