@@ -99,7 +99,7 @@ lazydocker = "latest"
 "github:NazmusSayad/makefmt" = "latest"
 
 # Media
-blender = "latest"
+blender = { version = "latest", os = ["windows", "linux"] }
 
 # Web
 yt-dlp = "latest"
