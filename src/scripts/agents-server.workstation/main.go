@@ -11,7 +11,6 @@ import (
 	"flag"
 	"fmt"
 	"io"
-	"io/fs"
 	"net"
 	"os"
 	"os/exec"
@@ -88,7 +87,10 @@ func main() {
 	var db *sql.DB
 	dbErr := errors.New("no database given, pass --db")
 	if dbPath != "" {
-		db, dbErr = openDB(dbPath)
+		dbPath, dbErr = resolveDrive(dbPath)
+		if dbErr == nil {
+			db, dbErr = openDB(dbPath)
+		}
 	}
 	if db != nil {
 		defer db.Close()
@@ -136,9 +138,6 @@ func localPath(path string) string {
 }
 
 func openDB(path string) (*sql.DB, error) {
-	if err := mountDrive(path); err != nil {
-		return nil, err
-	}
 	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		return nil, err
 	}
@@ -154,22 +153,41 @@ func openDB(path string) (*sql.DB, error) {
 	return db, nil
 }
 
-func mountDrive(path string) error {
+func resolveDrive(path string) (string, error) {
 	parts := strings.Split(path, "/")
 	if runtime.GOOS != "linux" || len(parts) < 6 || parts[1] != "run" || parts[2] != "media" {
-		return nil
+		return path, nil
 	}
-	mountPoint := strings.Join(parts[:5], "/")
-	if _, err := os.Stat(mountPoint); err == nil {
-		return nil
-	} else if !errors.Is(err, fs.ErrNotExist) {
-		return err
-	}
-	output, err := exec.Command("udisksctl", "mount", "--no-user-interaction", "--block-device", "/dev/disk/by-label/"+parts[4]).CombinedOutput()
+	label := parts[4]
+	target, err := findDrive(label)
 	if err != nil {
-		return fmt.Errorf("failed to mount %s: %v: %s", mountPoint, err, strings.TrimSpace(string(output)))
+		return "", err
 	}
-	return nil
+	if target == "" {
+		output, err := exec.Command("udisksctl", "mount", "--no-user-interaction", "--block-device", "/dev/disk/by-label/"+label).CombinedOutput()
+		if err != nil {
+			return "", fmt.Errorf("failed to mount %s: %v: %s", label, err, strings.TrimSpace(string(output)))
+		}
+		if target, err = findDrive(label); err != nil {
+			return "", err
+		}
+		if target == "" {
+			return "", fmt.Errorf("%s is not mounted", label)
+		}
+	}
+	return filepath.Join(append([]string{target}, parts[5:]...)...), nil
+}
+
+func findDrive(label string) (string, error) {
+	output, err := exec.Command("findmnt", "--noheadings", "--first-only", "--output", "TARGET", "--source", "LABEL="+label).Output()
+	var exitErr *exec.ExitError
+	if errors.As(err, &exitErr) && exitErr.ExitCode() == 1 && len(exitErr.Stderr) == 0 {
+		return "", nil
+	}
+	if err != nil {
+		return "", fmt.Errorf("failed to find where %s is mounted: %w", label, err)
+	}
+	return strings.TrimSpace(string(output)), nil
 }
 
 func serve(db *sql.DB, dbPath string, dbErr error, r io.Reader, w io.Writer, token string) {
