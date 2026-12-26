@@ -54,7 +54,6 @@ brew "imagemagick"
 cask "iriunwebcam"
 
 # Productivity
-tap "abue-ammar/tinycast"
 cask "unified-remote"
 cask "tinycast"
 cask "macshot"
