@@ -4,3 +4,5 @@ composer.sendBackground:mod+enter
 thread.steerQueuedMessage:ctrl+enter
 usage.period.month:mod+alt+3
 usage.period.quarter:mod+alt+4
+thread.next:add-ctrl+tab
+thread.previous:add-ctrl+shift+tab
