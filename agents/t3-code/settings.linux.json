@@ -25,6 +25,8 @@
       "modelOrder": []
     }
   },
+  "telemetryTier": "off",
+  "telemetryTierUpdatedAt": "2026-12-26T14:32:16.753Z",
   "enableProviderUpdateChecks": false,
   "enableAgentBrowserAccess": false,
   "defaultModelSelection": {
