@@ -27,9 +27,3 @@
   LinkMac: "~/.t3/userdata/settings.json"
 "@/agents/t3-code/settings.linux.json":
   LinkLinux: "~/.t3/userdata/settings.json"
-
-# OffSite
-"@/agents/offsite.json": "~/.offsite/config.json"
-"@/agents/offsite.desktop.json":
-  LinkWin: "~/.offsite/config.local.json"
-  LinkLinux: "~/.offsite/config.local.json"
