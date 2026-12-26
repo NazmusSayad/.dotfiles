@@ -55,7 +55,6 @@ ninja = "latest"
 "codex" = "latest"
 "github:anomalyco/opencode" = "2"
 "github:anthropics/claude-code" = "latest"
-"github:google-antigravity/antigravity-cli" = "latest"
 
 # JS/TS Runtime
 node = "latest"

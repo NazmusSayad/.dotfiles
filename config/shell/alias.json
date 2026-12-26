@@ -6,9 +6,6 @@
   "ccr": "claude --resume",
   "ccc": "claude --continue",
 
-  "ag": "antigravity --dangerously-skip-permissions",
-  "agc": "antigravity --dangerously-skip-permissions --continue",
-
   "cc-c": "CLAUDE_CONFIG_DIR=~/.claude-c claude",
 
   "r": "nr",
