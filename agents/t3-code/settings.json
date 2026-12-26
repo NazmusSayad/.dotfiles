@@ -33,7 +33,7 @@
     "options": [
       {
         "id": "effort",
-        "value": "high"
+        "value": "xhigh"
       }
     ]
   },
@@ -67,6 +67,7 @@
       "minutes": 43200
     }
   ],
+  "promptSuggestionsEnabled": false,
   "defaultTheme": "offsite",
   "defaultThemeSetAt": "2026-12-24T16:44:39.223Z",
   "defaultSidebarRowLayout": {
