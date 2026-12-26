@@ -23,8 +23,9 @@
 "@/agents/t3-code/themes": "~/.t3/userdata/themes"
 "@/agents/t3-code/keybindings.json": "~/.t3/userdata/keybindings.json"
 "@/agents/t3-code/keybindings-migrations": "~/.t3/userdata/keybindings-migrations"
-"@/agents/t3-code/settings.json":
+"@/agents/t3-code/settings.mac.json":
   LinkMac: "~/.t3/userdata/settings.json"
+"@/agents/t3-code/settings.linux.json":
   LinkLinux: "~/.t3/userdata/settings.json"
 
 # OffSite
