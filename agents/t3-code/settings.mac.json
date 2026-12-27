@@ -61,6 +61,11 @@
     },
     {
       "kind": "at",
+      "day": "friday",
+      "time": "09:00"
+    },
+    {
+      "kind": "at",
       "day": "sunday",
       "time": "09:00"
     },
