@@ -406,5 +406,6 @@
   "security.allowedUNCHosts": ["wsl.localhost"],
   "workbench.activityBar.location": "hidden",
   "window.customTitleBarVisibility": "windowed",
-  "liveServer.settings.donotShowInfoMsg": true
+  "liveServer.settings.donotShowInfoMsg": true,
+  "security.promptForRemoteFileProtocolHandling": false
 }
