@@ -91,6 +91,7 @@
   "disabledAgentMcpServers": [
     "maileditor"
   ],
+  "sidebarAutoSettleOnMerge": false,
   "defaultTheme": "offsite",
   "defaultThemeSetAt": "2026-12-24T16:44:39.223Z",
   "defaultSidebarRowLayout": {
