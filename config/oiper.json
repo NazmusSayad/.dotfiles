@@ -81,6 +81,7 @@
     "autoSubmit.macos": "Disabled",
     "autoSubmit.windows": "Disabled",
     "enhancementLlmId": "cerebras-gpt-oss-120b",
+    "enhancementType": "text-lv2",
     "hotkeyHold.linux": [
       "ShiftLeft+ControlLeft",
       "ShiftLeft+MetaLeft",
@@ -129,8 +130,9 @@
       "enhancementType": "text-lv2",
       "id": "offsite-profile",
       "language": "en",
-      "mode": "cloud",
+      "mode": "oiper",
       "name": "OffSite",
+      "oiperModel": "ultimate",
       "overlayShowName": true,
       "overlayStyle": "line",
       "transcribeAsrId": "elevenlabs-scribe"
