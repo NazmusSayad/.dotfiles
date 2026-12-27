@@ -35,7 +35,7 @@
     "options": [
       {
         "id": "effort",
-        "value": "xhigh"
+        "value": "high"
       }
     ]
   },
@@ -61,6 +61,11 @@
     },
     {
       "kind": "at",
+      "day": "friday",
+      "time": "09:00"
+    },
+    {
+      "kind": "at",
       "day": "sunday",
       "time": "09:00"
     },
@@ -70,6 +75,9 @@
     }
   ],
   "promptSuggestionsEnabled": false,
+  "disabledAgentMcpServers": [
+    "maileditor"
+  ],
   "defaultTheme": "offsite",
   "defaultThemeSetAt": "2026-12-24T16:44:39.223Z",
   "defaultSidebarRowLayout": {
