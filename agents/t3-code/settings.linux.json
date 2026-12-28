@@ -38,6 +38,9 @@
       "modelOrder": []
     }
   },
+  "agentFeedback": {
+    "mode": "off"
+  },
   "telemetryTier": "off",
   "telemetryTierUpdatedAt": "2026-12-26T14:32:16.753Z",
   "enableProviderUpdateChecks": false,
@@ -123,6 +126,8 @@
     "instanceId": "claudeAgent",
     "model": "claude-haiku-5-5"
   },
+  "branchNamingMode": "semantic",
+  "removeAgentCreditsOnMerge": true,
   "providerInstances": {
     "codex": {
       "driver": "codex",
