@@ -89,7 +89,8 @@
   ],
   "promptSuggestionsEnabled": false,
   "disabledAgentMcpServers": [
-    "maileditor"
+    "maileditor",
+    "cua-driver"
   ],
   "sidebarAutoSettleOnMerge": false,
   "defaultTheme": "offsite",
