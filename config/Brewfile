@@ -37,6 +37,7 @@ cask "mos"
 brew "wget"
 brew "mkcert"
 cask "localsend"
+cask "windows-app"
 cask "free-download-manager"
 
 # File System
